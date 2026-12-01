@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>MOBILE ZONE | عالم الموبايلات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip">🚚 توصيل لجميع المحافظات | تواصل معنا لطلب المساعدة</div>
+  <header class="header" id="mainHeader">
+    <a class="brand" href="#"><span class="brand-icon">M</span><span>MOBILE <b>ZONE</b><small>كل التكنولوجيا في مكان واحد</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#offers">العروض</a>
+    </nav>
+    <button class="cart-button" id="openCart">🛒 <span>السلة</span><b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow hero-anim">اختيارك الذكي يبدأ من هنا</span>
+        <h1 class="hero-anim">أحدث الموبايلات<br><em>بأفضل الاختيارات</em></h1>
+        <p class="hero-anim">اكتشف أحدث الهواتف والإكسسوارات، وقارن بين الموديلات واختر الأنسب ليك.</p>
+        <div class="hero-actions hero-anim"><a class="primary-btn" href="#products">تسوق المنتجات <span>←</span></a><a class="text-btn" href="#categories">اكتشف الأقسام</a></div>
+        <div class="hero-points hero-anim"><span>✓ منتجات متنوعة</span><span>✓ دعم ومساعدة</span><span>✓ طلب سهل</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="glow"></div><div class="phone phone-back"></div><div class="phone phone-front"><div class="camera"></div><div class="screen-art"><span>ZONE</span><b>01</b></div></div>
+        <div class="floating-tag">NEW<br><b>2026</b></div>
+      </div>
+    </section>
+
+    <section class="trust-row reveal-item">
+      <div><span>📱</span><section><b>أحدث الموديلات</b><small>اختيارات متنوعة</small></section></div>
+      <div><span>🔎</span><section><b>بحث سهل</b><small>وصل لمنتجك بسرعة</small></section></div>
+      <div><span>🛍️</span><section><b>سلة مشتريات</b><small>اجمع طلباتك بسهولة</small></section></div>
+      <div><span>💬</span><section><b>تواصل مباشر</b><small>اطلب عبر واتساب</small></section></div>
+    </section>
+
+    <section class="section reveal-item" id="categories">
+      <div class="section-heading"><div><span class="eyebrow">تسوق حسب الفئة</span><h2>الأقسام الرئيسية</h2></div><span class="muted">اختار القسم المناسب ليك</span></div>
+      <div class="category-grid">
+        <button class="category-card active" data-category="all"><span class="cat-icon">▦</span><b>كل المنتجات</b><small>تصفح المتجر بالكامل</small></button>
+        <button class="category-card" data-brand="Samsung"><span class="cat-icon">S</span><b>Samsung</b><small>هواتف سامسونج</small></button>
+        <button class="category-card" data-brand="Apple"><span class="cat-icon">●</span><b>Apple</b><small>هواتف آيفون</small></button>
+        <button class="category-card" data-brand="Xiaomi"><span class="cat-icon">mi</span><b>Xiaomi</b><small>هواتف شاومي</small></button>
+        <button class="category-card" data-category="accessories"><span class="cat-icon">🎧</span><b>إكسسوارات</b><small>سماعات وشواحن وغيرها</small></button>
+      </div>
+    </section>
+
+    <section class="section products-section reveal-item" id="products">
+      <div class="section-heading"><div><span class="eyebrow">اختيارات MOBILE ZONE</span><h2>منتجات مميزة</h2></div><span class="muted" id="resultCount"></span></div>
+      <div class="toolbar">
+        <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="ابحث عن موبايل أو ماركة..."></label>
+        <select id="brandFilter" aria-label="تصفية حسب الشركة"><option value="all">كل الشركات</option><option>Samsung</option><option>Apple</option><option>Xiaomi</option><option>OPPO</option><option>Infinix</option></select>
+        <select id="sortFilter" aria-label="ترتيب المنتجات"><option value="featured">الترتيب الافتراضي</option><option value="low">السعر: من الأقل للأعلى</option><option value="high">السعر: من الأعلى للأقل</option></select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="price-note">* الأسعار المعروضة تجريبية/استرشادية لأغراض تصميم النموذج، ويجب مراجعتها وتحديثها من إدارة المتجر قبل البيع.</p>
+    </section>
+
+    <section class="offer-banner reveal-item" id="offers"><div><span class="eyebrow">MOBILE ZONE</span><h2>جاهز تختار موبايلك الجديد؟</h2><p>تصفح المنتجات، أضف اختياراتك للسلة، وابعت طلبك بسهولة.</p><a class="primary-btn" href="#products">ابدأ التسوق ←</a></div><div class="offer-shape">MZ</div></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-icon">M</span><span>MOBILE <b>ZONE</b><small>كل التكنولوجيا في مكان واحد</small></span></a><p>© 2026 MOBILE ZONE — جميع الحقوق محفوظة</p><a href="https://wa.me/" target="_blank" rel="noopener">تواصل عبر واتساب</a></footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head"><h3>سلة المشتريات</h3><button id="closeCart" aria-label="إغلاق">✕</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">السلة فارغة حاليًا.</p></div>
+    <div class="cart-footer"><div><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div><button class="primary-btn checkout-btn" id="checkoutBtn">إرسال الطلب عبر واتساب</button><small>إتمام الطلب هنا تجريبي، وسيتم ربطه بنظام الطلبات لاحقًا.</small></div>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>
