@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101828">
+  <title>لوحة التحكم | MOBILE ZONE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #fff;
+      --text: #0b1220;
+      --muted: #64748b;
+      --line: #cbd5e1;
+      --brand: #2563eb;
+      --danger: #dc2626;
+      --ok: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: #101828;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    header h1 { font-size: 18px; margin: 0; }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 5px 18px #0b122008;
+    }
+
+    h2 { font-size: 17px; margin: 0 0 10px; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin: 8px 0 4px;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { resize: vertical; }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      background: var(--brand);
+      color: #fff;
+    }
+
+    button.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    button.danger { background: var(--danger); }
+
+    button.small {
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row > * { flex: 1 1 140px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tabs button {
+      flex: 1;
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .tabs button.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .msg {
+      font-size: 14px;
+      margin: 8px 0 0;
+    }
+
+    .msg.error { color: var(--danger); }
+    .msg.ok { color: var(--ok); }
+
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .item h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      margin-inline-start: 6px;
+    }
+
+    .tag.off {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hidden { display: none !important; }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .check input { width: auto; }
+
+    ul.items {
+      margin: 6px 0;
+      padding-inline-start: 18px;
+      font-size: 14px;
+    }
+
+    @media(max-width:520px) {
+      header h1 { font-size: 15px; }
+
+      .tabs {
+        position: sticky;
+        top: 57px;
+        background: var(--bg);
+        padding: 8px 0;
+        z-index: 4;
+      }
+
+      .card { padding: 12px; }
+      main { padding: 10px; }
+      .actions > * { flex: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚙️ لوحة تحكم MOBILE ZONE</h1>
+  <button class="secondary small hidden" id="logoutBtn">تسجيل خروج</button>
+</header>
+
+<main>
+
+  <section class="card" id="loginView">
+    <h2>تسجيل دخول الأدمن</h2>
+
+    <label for="email">الإيميل</label>
+    <input id="email" type="email" autocomplete="username" placeholder="الإيميل">
+
+    <label for="password">الباسورد</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="الباسورد">
+
+    <div class="actions">
+      <button id="loginBtn">دخول</button>
+    </div>
+
+    <p id="loginMsg" class="msg"></p>
+  </section>
+
+  <section id="appView" class="hidden">
+
+    <div class="tabs">
+      <button id="tabProducts" class="active">المنتجات</button>
+      <button id="tabOrders">الطلبات</button>
+    </div>
+
+    <div id="productsView">
+
+      <div class="card">
+        <h2 id="formTitle">إضافة منتج جديد</h2>
+
+        <input type="hidden" id="pId">
+
+        <label for="pName">اسم المنتج</label>
+        <input id="pName" maxlength="150" placeholder="مثال: Samsung Galaxy A17">
+
+        <label for="pDesc">الوصف / المواصفات</label>
+        <textarea id="pDesc" rows="2" maxlength="500" placeholder="مثال: 8GB RAM · 256GB"></textarea>
+
+        <div class="row">
+          <div>
+            <label for="pPrice">السعر (ج.م)</label>
+            <input id="pPrice" type="number" min="0" step="0.01" inputmode="decimal">
+          </div>
+
+          <div>
+            <label for="pStock">الكمية في المخزن</label>
+            <input id="pStock" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+        </div>
+
+        <label for="pCategory">القسم</label>
+        <select id="pCategory"></select>
+
+        <label for="pImage">رابط الصورة (اختياري)</label>
+        <input id="pImage" type="url" placeholder="https://...">
+
+        <label class="check">
+          <input id="pActive" type="checkbox" checked>
+          ظاهر للزبائن
+        </label>
+
+        <div class="actions">
+          <button id="saveProduct">حفظ المنتج</button>
+          <button id="cancelEdit" class="secondary hidden">إلغاء التعديل</button>
+        </div>
+
+        <p id="productMsg" class="msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>كل المنتجات <span class="meta" id="productCount"></span></h2>
+        <div id="productList"></div>
+      </div>
+
+    </div>
+
+    <div id="ordersView" class="hidden">
+      <div class="card">
+        <h2>الطلبات <span class="meta" id="orderCount"></span></h2>
+
+        <button class="secondary small" id="refreshOrders">تحديث</button>
+
+        <p id="orderMsg" class="msg"></p>
+
+        <div id="orderList"></div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://pssrzxzbirolbprhhglk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MfMu94r68QDANMAqnH4_xg_z3VbJ1cx";
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+const money = n =>
+  new Intl.NumberFormat("ar-EG").format(Number(n) || 0) + " ج.م";
+
+const esc = v =>
+  String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+
+const STATUSES = {
+  pending:"قيد الانتظار",
+  confirmed:"تم التأكيد",
+  shipped:"تم الشحن",
+  delivered:"تم التسليم",
+  cancelled:"ملغي"
+};
+
+let categories = [];
+let products = [];
+
+function setMsg(el,text,type) {
+  el.textContent = text || "";
+  el.className = "msg" + (type ? " " + type : "");
+}
+
+async function showApp() {
+  const {data:isAdmin,error} = await sb.rpc("is_admin");
+
+  if(error || !isAdmin) {
+    await sb.auth.signOut();
+
+    $("loginView").classList.remove("hidden");
+    $("appView").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+
+    setMsg(
+      $("loginMsg"),
+      "الحساب ده مش أدمن أو صلاحية is_admin غير مضبوطة.",
+      "error"
+    );
+
+    return;
+  }
+
+  $("loginView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+
+  await loadCategories();
+  await loadProducts();
+}
+
+$("loginBtn").addEventListener("click",async() => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if(!email || !password) {
+    return setMsg($("loginMsg"),"اكتب الإيميل والباسورد.","error");
+  }
+
+  $("loginBtn").disabled = true;
+  setMsg($("loginMsg"),"جاري الدخول...");
+
+  const {error} = await sb.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  $("loginBtn").disabled = false;
+
+  if(error) {
+    return setMsg($("loginMsg"),"الإيميل أو الباسورد غلط.","error");
+  }
+
+  $("password").value = "";
+
+  setMsg($("loginMsg"),"");
+
+  await showApp();
+});
+
+$("logoutBtn").addEventListener("click",async() => {
+  await sb.auth.signOut();
+  location.reload();
+});
+
+function showTab(name) {
+  const productsTab = name === "products";
+
+  $("productsView").classList.toggle("hidden",!productsTab);
+  $("ordersView").classList.toggle("hidden",productsTab);
+
+  $("tabProducts").classList.toggle("active",productsTab);
+  $("tabOrders").classList.toggle("active",!productsTab);
+
+  if(!productsTab) loadOrders();
+}
+
+$("tabProducts").addEventListener("click",() => showTab("products"));
+$("tabOrders").addEventListener("click",() => showTab("orders"));
+
+async function loadCategories() {
+  const {data,error} = await sb
+    .from("categories")
+    .select("id,name")
+    .order("id");
+
+  if(error) {
+    setMsg(
+      $("productMsg"),
+      "مشكلة في تحميل الأقسام: " + error.message,
+      "error"
+    );
+    return;
+  }
+
+  categories = data || [];
+
+  $("pCategory").innerHTML = categories.map(c =>
+    `<option value="${c.id}">${esc(c.name)}</option>`
+  ).join("");
+}
+
+async function loadProducts() {
+  const {data,error} = await sb
+    .from("products")
+    .select("id,name,description,price,category_id,image_url,stock,is_active")
+    .order("id",{ascending:false});
+
+  if(error) {
+    setMsg(
+      $("productMsg"),
+      "مشكلة في تحميل المنتجات: " + error.message,
+      "error"
+    );
+    return;
+  }
+
+  products = data || [];
+
+  renderProducts();
+}
+
+function renderProducts() {
+  $("productCount").textContent = `(${products.length})`;
+
+  if(!products.length) {
+    $("productList").innerHTML =
+      '<p class="meta">لا توجد منتجات بعد. أضف أول منتج من الفورم فوق.</p>';
+    return;
+  }
+
+  $("productList").innerHTML = products.map(p => {
+    const cat = categories.find(
+      c => Number(c.id) === Number(p.category_id)
+    );
+
+    return `
+      <div class="item">
+        <h3>
+          ${esc(p.name)}
+          ${p.is_active ? "" : '<span class="tag off">مخفي</span>'}
+        </h3>
+
+        <div class="meta">
+          ${esc(cat ? cat.name : "بدون قسم")}
+          · ${money(p.price)}
+          · المخزون: ${Number(p.stock) || 0}
+        </div>
+
+        <div class="meta">${esc(p.description || "")}</div>
+
+        <div class="actions">
+          <button class="small" data-edit="${p.id}">تعديل</button>
+
+          <button class="small secondary" data-toggle="${p.id}">
+            ${p.is_active ? "إخفاء" : "إظهار"}
+          </button>
+
+          <button class="small danger" data-delete="${p.id}">
+            حذف
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function resetForm() {
+  $("pId").value = "";
+  $("pName").value = "";
+  $("pDesc").value = "";
+  $("pPrice").value = "";
+  $("pStock").value = "";
+  $("pImage").value = "";
+  $("pActive").checked = true;
+
+  $("formTitle").textContent = "إضافة منتج جديد";
+  $("cancelEdit").classList.add("hidden");
+}
+
+$("cancelEdit").addEventListener("click",() => {
+  resetForm();
+  setMsg($("productMsg"),"");
+});
+
+$("saveProduct").addEventListener("click",async() => {
+  const name = $("pName").value.trim();
+  const price = Number($("pPrice").value);
+  const stock = Number($("pStock").value);
+  const category_id = Number($("pCategory").value);
+
+  if(name.length < 2) {
+    return setMsg($("productMsg"),"اكتب اسم المنتج.","error");
+  }
+
+  if($("pPrice").value === "" || !Number.isFinite(price) || price <= 0) {
+    return setMsg($("productMsg"),"اكتب سعر صحيح أكبر من صفر.","error");
+  }
+
+  if($("pStock").value === "" || !Number.isInteger(stock) || stock < 0) {
+    return setMsg($("productMsg"),"اكتب كمية صحيحة.","error");
+  }
+
+  if(!category_id) {
+    return setMsg($("productMsg"),"اختار القسم.","error");
+  }
+
+  const image = $("pImage").value.trim();
+
+  if(image) {
+    try {
+      const u = new URL(image);
+
+      if(!["http:","https:"].includes(u.protocol)) throw 0;
+    } catch {
+      return setMsg($("productMsg"),"رابط الصورة غير صحيح.","error");
+    }
+  }
+
+  const row = {
+    name,
+    description:$("pDesc").value.trim(),
+    price,
+    stock,
+    category_id,
+    image_url:image || null,
+    is_active:$("pActive").checked
+  };
+
+  $("saveProduct").disabled = true;
+
+  const id = $("pId").value;
+
+  const {error} = id
+    ? await sb.from("products").update(row).eq("id",Number(id))
+    : await sb.from("products").insert(row);
+
+  $("saveProduct").disabled = false;
+
+  if(error) {
+    setMsg(
+      $("productMsg"),
+      "مشكلة في الحفظ: " + error.message,
+      "error"
+    );
+    return;
+  }
+
+  setMsg(
+    $("productMsg"),
+    id ? "تم تعديل المنتج ✅" : "تم إضافة المنتج ✅",
+    "ok"
+  );
+
+  resetForm();
+
+  await loadProducts();
+});
+
+$("productList").addEventListener("click",async e => {
+  const edit = e.target.closest("[data-edit]");
+  const toggle = e.target.closest("[data-toggle]");
+  const del = e.target.closest("[data-delete]");
+
+  if(edit) {
+    const p = products.find(
+      x => Number(x.id) === Number(edit.dataset.edit)
+    );
+
+    if(!p) return;
+
+    $("pId").value = p.id;
+    $("pName").value = p.name;
+    $("pDesc").value = p.description || "";
+    $("pPrice").value = p.price;
+    $("pStock").value = p.stock;
+    $("pCategory").value = p.category_id;
+    $("pImage").value = p.image_url || "";
+    $("pActive").checked = !!p.is_active;
+
+    $("formTitle").textContent = "تعديل المنتج";
+    $("cancelEdit").classList.remove("hidden");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  if(toggle) {
+    const p = products.find(
+      x => Number(x.id) === Number(toggle.dataset.toggle)
+    );
+
+    if(!p) return;
+
+    toggle.disabled = true;
+
+    const {error} = await sb
+      .from("products")
+      .update({is_active:!p.is_active})
+      .eq("id",p.id);
+
+    if(error) {
+      setMsg($("productMsg"),"مشكلة: " + error.message,"error");
+    } else {
+      await loadProducts();
+    }
+  }
+
+  if(del) {
+    const p = products.find(
+      x => Number(x.id) === Number(del.dataset.delete)
+    );
+
+    if(!p || !confirm(`تأكيد حذف "${p.name}"؟ الحذف نهائي.`)) return;
+
+    del.disabled = true;
+
+    const {error} = await sb
+      .from("products")
+      .delete()
+      .eq("id",p.id);
+
+    if(error) {
+      setMsg(
+        $("productMsg"),
+        "تعذر الحذف. لو المنتج مرتبط بطلبات، استخدم الإخفاء بدل الحذف.",
+        "error"
+      );
+
+      del.disabled = false;
+      return;
+    }
+
+    setMsg($("productMsg"),"تم حذف المنتج.","ok");
+
+    await loadProducts();
+  }
+});
+
+async function loadOrders() {
+  setMsg($("orderMsg"),"جاري تحميل الطلبات...");
+
+  const {data:orders,error} = await sb
+    .from("orders")
+    .select("id,customer_name,phone,address,total,status,created_at")
+    .order("id",{ascending:false})
+    .limit(100);
+
+  if(error) {
+    setMsg(
+      $("orderMsg"),
+      "مشكلة في تحميل الطلبات: " + error.message,
+      "error"
+    );
+    return;
+  }
+
+  const orderRows = orders || [];
+  let itemsByOrder = {};
+
+  if(orderRows.length) {
+    const {data:items,error:itemsErr} = await sb
+      .from("order_items")
+      .select("order_id,product_id,quantity,price")
+      .in("order_id",orderRows.map(o => o.id));
+
+    if(itemsErr) {
+      setMsg(
+        $("orderMsg"),
+        "مشكلة في تحميل تفاصيل الطلبات: " + itemsErr.message,
+        "error"
+      );
+      return;
+    }
+
+    (items || []).forEach(i =>
+      (itemsByOrder[i.order_id] ??= []).push(i)
+    );
+  }
+
+  setMsg($("orderMsg"),"");
+
+  $("orderCount").textContent = `(${orderRows.length})`;
+
+  if(!orderRows.length) {
+    $("orderList").innerHTML =
+      '<p class="meta">لا توجد طلبات بعد.</p>';
+    return;
+  }
+
+  $("orderList").innerHTML = orderRows.map(o => {
+    const lines = (itemsByOrder[o.id] || []).map(i => {
+      const p = products.find(
+        x => Number(x.id) === Number(i.product_id)
+      );
+
+      return `
+        <li>
+          ${esc(p ? p.name : "منتج #" + i.product_id)}
+          × ${Number(i.quantity) || 0}
+          — ${money(i.price)}
+        </li>
+      `;
+    }).join("");
+
+    const opts = Object.entries(STATUSES).map(([k,v]) =>
+      `<option value="${k}" ${o.status === k ? "selected" : ""}>
+        ${v}
+      </option>`
+    ).join("");
+
+    const date = o.created_at
+      ? new Date(o.created_at).toLocaleString("ar-EG")
+      : "—";
+
+    return `
+      <div class="item">
+        <h3>
+          طلب رقم ${o.id}
+          <span class="tag">
+            ${esc(STATUSES[o.status] || o.status || "غير محدد")}
+          </span>
+        </h3>
+
+        <div class="meta">${esc(date)}</div>
+
+        <div>👤 ${esc(o.customer_name)}</div>
+
+        <div>
+          📞 <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>
+        </div>
+
+        <div>📍 ${esc(o.address)}</div>
+
+        <ul class="items">${lines}</ul>
+
+        <div><b>الإجمالي: ${money(o.total)}</b></div>
+
+        <div class="actions">
+          <select data-status-for="${o.id}">
+            ${opts}
+          </select>
+
+          <button class="small" data-save-status="${o.id}">
+            حفظ الحالة
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+$("refreshOrders").addEventListener("click",loadOrders);
+
+$("orderList").addEventListener("click",async e => {
+  const btn = e.target.closest("[data-save-status]");
+
+  if(!btn) return;
+
+  const id = Number(btn.dataset.saveStatus);
+
+  const select = document.querySelector(
+    `[data-status-for="${id}"]`
+  );
+
+  btn.disabled = true;
+
+  const {error} = await sb
+    .from("orders")
+    .update({status:select.value})
+    .eq("id",id);
+
+  btn.disabled = false;
+
+  if(error) {
+    setMsg(
+      $("orderMsg"),
+      "مقدرتش أغيّر الحالة: " + error.message,
+      "error"
+    );
+    return;
+  }
+
+  setMsg($("orderMsg"),"تم تحديث الحالة ✅","ok");
+
+  await loadOrders();
+});
+
+sb.auth.getSession().then(({data}) => {
+  if(data.session) showApp();
+});
+</script>
+
+</body>
+</html>
